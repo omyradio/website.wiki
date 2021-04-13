@@ -1,8 +1,13 @@
 Server Setup:
 
 ```
- apt install nginx git python-certbot-nginx mc emacs tmux
+ apt install nginx git python3-certbot-nginx mc emacs tmux
  snap install youtube-dl
+
+
+server_names_hash_bucket_size 64; 
+in /etc/nginx/nginx.conf
+
 
  mkdir /home/liquidsoap/omyradio
  cd /home/liquidsoap/omyradio
