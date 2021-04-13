@@ -59,5 +59,12 @@ jitsi-meet icecast2 liquidsoap
 
  mv  /usr/share/jitsi-meet/sounds /usr/share/jitsi-meet/sounds_disabled
 
+edit /usr/share/jitsi-meet/libs/external_api.min.js:
+
+ this._frame.allow=“camera; microphone; display-capture”
+to
+ this._frame.allow=“camera; microphone ‘none’; display-capture”
+  
+
  - jitsi logins
  - jitsi css
