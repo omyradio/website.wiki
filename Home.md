@@ -1,13 +1,20 @@
 Server Setup:
 
- apt install nginx git certbot mc emacs tmux
+```
+ apt install nginx git python-certbot-nginx mc emacs tmux
  snap install youtube-dl
 
- mkdir /usr/share/liquidsoap/omyradio
- cd /usr/share/liquidsoap/omyradio
+ mkdir /home/liquidsoap/omyradio
+ cd /home/liquidsoap/omyradio
 
- git clone https://github.com/omyradio/radio
+ chown liquidsoap:liquidsoap -R /home/liquidsoap/omyradio
+
  git clone https://github.com/savonet/liquidsoap-daemon
+
+ cd liquidsoap-daemon
+ 
+ rm -rf script
+ git clone https://github.com/omyradio/radio script
 
  mkdir audio
  cd audio
@@ -18,13 +25,18 @@ Server Setup:
  cd lifeindub
 
  youtube-dl https://feed.podbean.com/lifeindub/feed.xml
+
+ cd ..
+
+ mkdir tom
+cd tom
  youtube-dl --playlist-random --extract-audio --audio-format mp3 --max-downloads 4 https://www.mixcloud.com/tombauminista/stream/
+ cd ..
 
- mv  /usr/share/jitsi-meet/sounds /usr/share/jitsi-meet/sounds_disabled
 
- - jitsi logins
- - jitsi css
 
+
+```
 ```
 curl https://download.jitsi.org/jitsi-key.gpg.key | sudo sh -c 'gpg --dearmor > /usr/share/keyrings/jitsi-keyring.gpg'
 echo 'deb [signed-by=/usr/share/keyrings/jitsi-keyring.gpg] https://download.jitsi.org stable/' | sudo tee /etc/apt/sources.list.d/jitsi-stable.list > /dev/null
@@ -39,3 +51,8 @@ jitsi-meet icecast2 liquidsoap
   certbot --nginx
  endfor
 
+
+ mv  /usr/share/jitsi-meet/sounds /usr/share/jitsi-meet/sounds_disabled
+
+ - jitsi logins
+ - jitsi css
