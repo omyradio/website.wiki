@@ -4,6 +4,7 @@ Server Setup:
  apt install nginx git python3-certbot-nginx mc emacs tmux
  snap install youtube-dl
 
+timedatectl set-timezone Europe/London
 
 server_names_hash_bucket_size 64; 
 in /etc/nginx/nginx.conf
