@@ -53,6 +53,9 @@ sudo apt update
 ```
 jitsi-meet icecast2 liquidsoap
 
+sudo mkdir /usr/share/liquidsoap/1.4.1
+sudo ln -s /usr/share/liquidsoap/libs /usr/share/liquidsoap/1.4.1/
+
  for all domains
   certbot --nginx
  endfor
