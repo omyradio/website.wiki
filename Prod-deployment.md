@@ -1,6 +1,6 @@
 # Deploy of static parts (website)
 
-Just commit/push. Done. Since it's served from github no further needs to be done
+Just commit/push. Done. Since it's served from github no further need to be done
 
 
 # Deploy of liquidsoap script (radio)
