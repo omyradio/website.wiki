@@ -74,3 +74,10 @@ to
  - jitsi css
 
 
+
+I've put at script: /home/liquidsoap/deleteoldrecordings.sh:
+`#!/bin/sh`
+`find /home/liquidsoap/audio/rec -mtime +10 -type f -delete`
+This is run by cron once a day at 5am:
+`0 5 * * * /home/liquidsoap/deleteoldrecordings.sh`
+
